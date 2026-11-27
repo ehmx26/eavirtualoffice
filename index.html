@@ -36,6 +36,19 @@
       font-family: 'Newsreader', Georgia, serif;
     }
 
+    .gemini-studio-shell {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(76, 141, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(245, 185, 53, 0.12), transparent 42%),
+        #fbfaff;
+    }
+
+    .gemini-spark-border {
+      border: 1px solid rgba(124, 92, 255, 0.24);
+      box-shadow: 0 10px 30px -12px rgba(79, 70, 229, 0.14);
+    }
+
     .office-tile-bg {
       background-color: #d8cfa8;
       background-image:
@@ -168,10 +181,10 @@
       <button
         type="button"
         onclick="switchTab('media')"
-        class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white hover:bg-[#faf9f5] text-[#1b241e] border border-[#dcd8cb] text-xs sm:text-sm font-medium transition cursor-pointer"
-        title="Open Jerry's Image & Video Studio"
+        class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#eef2ff] to-[#faf5ff] hover:from-[#e0e7ff] hover:to-[#f3e8ff] text-[#3730a3] border border-[#c7d2fe] text-xs sm:text-sm font-semibold transition cursor-pointer"
+        title="Open Jerry's Gemini Creative Studio"
       >
-        <span>Jerry Studio</span>
+        <span>✦ Jerry Gemini Lab</span>
       </button>
 
       <button
@@ -238,12 +251,12 @@
             class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-[#555f58] hover:bg-[#f2f0e8] hover:text-[#1b241e] transition cursor-pointer"
           >
             <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
               </svg>
               <span>Media Studio</span>
             </span>
-            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#e9efe9] text-[#2f5241]">Jerry</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Gemini AI</span>
           </button>
 
           <button
@@ -407,9 +420,9 @@
               <button
                 type="button"
                 onclick="switchTab('media')"
-                class="px-3 py-1.5 rounded-lg border border-[#dcd8cb] hover:bg-[#f7f5ee] text-[#1b241e] text-xs font-medium transition cursor-pointer"
+                class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold transition cursor-pointer"
               >
-                Open Media Studio
+                ✦ Gemini Media Lab
               </button>
               <button
                 id="summaryAssignBtn"
@@ -456,7 +469,7 @@
               <div id="homeQueueList" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
             </div>
             <div class="mt-3 pt-2.5 border-t border-[#f0ede3] flex items-center justify-between text-xs text-[#68726b]">
-              <span>Scripture → Visual → Caption → Post</span>
+              <span>Scripture → Gemini Visual → Caption → Post</span>
               <button type="button" onclick="switchTab('facebook')" class="font-medium text-[#2f5241] hover:underline cursor-pointer">
                 Publish to FB →
               </button>
@@ -466,65 +479,139 @@
       </section>
 
       <section id="tab-media" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-[#e4e1d5] p-4 sm:p-5 space-y-5">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-[#efede5]">
+        <div class="gemini-studio-shell gemini-spark-border rounded-2xl p-4 sm:p-6 space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-indigo-200/60">
             <div>
-              <h2 class="font-serif-editorial text-xl font-bold text-[#1b241e]">Jerry's Image &amp; Video Studio — ClipCut Pro</h2>
-              <p class="text-xs sm:text-sm text-[#606a63]">
-                Edit scripture quote cards, apply calm lighting &amp; overlays, and preview or record animated worship video slideshows for <strong>The Worship Room</strong>.
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/90 border border-indigo-200 text-[11px] font-semibold text-indigo-700 mb-1.5">
+                <span>✦ Powered by Gemini API (/api/jerry/edit &amp; /api/jerry/video)</span>
+              </div>
+              <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[#1b241e]">
+                Jerry's Creative Media Studio — Gemini AI Edits
+              </h2>
+              <p class="text-xs sm:text-sm text-[#4e5866]">
+                Generate and edit luminous worship graphics, transform uploaded photos with Gemini AI, and preview or record scripture reels for <strong>The Worship Room</strong>.
               </p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onclick="sendMediaToPostComposer()"
-                class="px-3.5 py-2 rounded-lg bg-[#2f5241] hover:bg-[#244032] text-white text-xs font-semibold transition cursor-pointer"
+                class="px-4 py-2 rounded-xl bg-[#2f5241] hover:bg-[#244032] text-white text-xs font-semibold shadow-sm transition cursor-pointer"
               >
-                Use in Facebook Post →
+                Send to Facebook Composer →
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-indigo-950">Creative AI Style Chips (Tap to Transform)</span>
+              <span class="text-[11px] text-indigo-700">Sets prompt, color grade &amp; glow</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onclick="applyCreativeChip('sunbeams')"
+                class="px-3 py-1.5 rounded-full bg-white hover:bg-indigo-50 text-[#1b241e] border border-indigo-200 text-xs font-semibold shadow-2xs transition cursor-pointer"
+              >
+                ✦ Golden Sunbeams &amp; Aura
+              </button>
+              <button
+                type="button"
+                onclick="applyCreativeChip('sanctuary')"
+                class="px-3 py-1.5 rounded-full bg-white hover:bg-purple-50 text-[#1b241e] border border-purple-200 text-xs font-semibold shadow-2xs transition cursor-pointer"
+              >
+                ✦ Twilight Sanctuary Glow
+              </button>
+              <button
+                type="button"
+                onclick="applyCreativeChip('cinema')"
+                class="px-3 py-1.5 rounded-full bg-white hover:bg-amber-50 text-[#1b241e] border border-amber-200 text-xs font-semibold shadow-2xs transition cursor-pointer"
+              >
+                ✦ Warm Cinema Film Grain
+              </button>
+              <button
+                type="button"
+                onclick="applyCreativeChip('minimal')"
+                class="px-3 py-1.5 rounded-full bg-white hover:bg-emerald-50 text-[#1b241e] border border-emerald-200 text-xs font-semibold shadow-2xs transition cursor-pointer"
+              >
+                ✦ Luminous Meadow Editorial
               </button>
             </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div class="lg:col-span-5 space-y-4 p-4 rounded-xl bg-[#faf9f4] border border-[#e6e3d8]">
+            <div class="lg:col-span-5 space-y-4 p-4 rounded-2xl bg-white/95 backdrop-blur border border-indigo-100">
+              <div>
+                <label for="creativePromptInput" class="block text-xs font-bold text-[#1b241e] mb-1">
+                  Gemini Creative Edit Prompt
+                </label>
+                <div class="flex gap-2">
+                  <input
+                    id="creativePromptInput"
+                    type="text"
+                    value="Warm golden sunrise rays over calm misty waters, reverent editorial typography"
+                    placeholder="Describe the edit or new worship visual for Jerry..."
+                    oninput="renderJerryMedia()"
+                    class="w-full rounded-xl border border-[#d6d2c5] bg-[#fcfbfe] px-3 py-2 text-xs text-[#1b241e] focus:outline-none focus:border-indigo-500"
+                  />
+                  <button
+                    type="button"
+                    onclick="applyPromptKeywords()"
+                    class="px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-semibold shrink-0 cursor-pointer"
+                  >
+                    Preview
+                  </button>
+                </div>
+              </div>
+
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label for="mediaPresetSelect" class="block text-xs font-semibold text-[#2a342d] mb-1">Worship Scene</label>
-                  <select id="mediaPresetSelect" onchange="applyMediaPreset()" class="w-full rounded-lg border border-[#d6d2c5] bg-white px-2.5 py-2 text-xs text-[#1b241e]">
-                    <option value="dawn">Golden Dawn &amp; Mist</option>
-                    <option value="twilight">Evening Worship Indigo</option>
-                    <option value="meadow">Warm Meadow Sanctuary</option>
+                  <label for="mediaPresetSelect" class="block text-xs font-semibold text-[#2a342d] mb-1">Color Grade</label>
+                  <select id="mediaPresetSelect" onchange="renderJerryMedia()" class="w-full rounded-lg border border-[#d6d2c5] bg-white px-2.5 py-2 text-xs text-[#1b241e]">
+                    <option value="dawn" selected>Gemini Golden Dawn</option>
+                    <option value="twilight">Sanctuary Indigo &amp; Gold</option>
+                    <option value="meadow">Emerald Grace Meadow</option>
                   </select>
                 </div>
                 <div>
-                  <label for="mediaFormatSelect" class="block text-xs font-semibold text-[#2a342d] mb-1">Aspect Ratio</label>
+                  <label for="mediaFormatSelect" class="block text-xs font-semibold text-[#2a342d] mb-1">Canvas Format</label>
                   <select id="mediaFormatSelect" onchange="renderJerryMedia()" class="w-full rounded-lg border border-[#d6d2c5] bg-white px-2.5 py-2 text-xs text-[#1b241e]">
-                    <option value="4:3" selected>4:3 Feed Card</option>
-                    <option value="16:9">16:9 Video / Banner</option>
+                    <option value="4:3" selected>4:3 Worship Card</option>
+                    <option value="16:9">16:9 Reel / Banner</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label for="mediaUploadInput" class="block text-xs font-semibold text-[#2a342d] mb-1">
-                  Upload Image from Device (Optional)
-                </label>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="mediaUploadInput" class="block text-xs font-semibold text-[#2a342d]">
+                    Upload Reference Photo to Edit (Optional)
+                  </label>
+                  <button
+                    type="button"
+                    onclick="clearUploadedMedia()"
+                    class="text-[11px] text-indigo-600 hover:underline cursor-pointer"
+                  >
+                    Reset Photo
+                  </button>
+                </div>
                 <input
                   id="mediaUploadInput"
                   type="file"
                   accept="image/*"
-                  onchange="handleMediaUpload(event)"
+                  onchange="handleMediaUpload(event); captureUploadBase64(event);"
                   class="w-full rounded-lg border border-[#d6d2c5] bg-white px-2.5 py-1.5 text-xs text-[#1b241e]"
                 />
               </div>
 
               <div>
                 <label for="mediaQuoteInput" class="block text-xs font-semibold text-[#2a342d] mb-1">
-                  Scripture / Overlay Text
+                  Scripture / Overlay Headline
                 </label>
                 <textarea
                   id="mediaQuoteInput"
-                  rows="3"
+                  rows="2"
                   oninput="renderJerryMedia()"
                   class="w-full rounded-xl border border-[#d6d2c5] bg-white px-3 py-2 text-xs text-[#1b241e]"
                 >"Be still, and know that I am God."</textarea>
@@ -532,7 +619,7 @@
 
               <div>
                 <label for="mediaRefInput" class="block text-xs font-semibold text-[#2a342d] mb-1">
-                  Verse / Footer Tagline
+                  Verse / Brand Tagline
                 </label>
                 <input
                   id="mediaRefInput"
@@ -543,40 +630,86 @@
                 />
               </div>
 
-              <div class="grid grid-cols-2 gap-3">
+              <div class="grid grid-cols-3 gap-2">
                 <div>
-                  <label for="mediaBrightnessRange" class="block text-xs font-semibold text-[#2a342d] mb-1">
-                    Brightness (<span id="brightnessVal">100</span>%)
+                  <label for="mediaBrightnessRange" class="block text-[11px] font-semibold text-[#2a342d] mb-1">
+                    Light (<span id="brightnessVal">102</span>%)
                   </label>
                   <input
                     id="mediaBrightnessRange"
                     type="range"
-                    min="65"
+                    min="70"
                     max="130"
-                    value="100"
+                    value="102"
                     oninput="document.getElementById('brightnessVal').textContent = this.value; renderJerryMedia();"
-                    class="w-full accent-[#2f5241]"
+                    class="w-full accent-indigo-600"
                   />
                 </div>
                 <div>
-                  <label for="mediaOverlayRange" class="block text-xs font-semibold text-[#2a342d] mb-1">
-                    Overlay Tint (<span id="overlayVal">42</span>%)
+                  <label for="mediaGlowRange" class="block text-[11px] font-semibold text-[#2a342d] mb-1">
+                    Aura (<span id="glowVal">45</span>%)
+                  </label>
+                  <input
+                    id="mediaGlowRange"
+                    type="range"
+                    min="0"
+                    max="90"
+                    value="45"
+                    oninput="document.getElementById('glowVal').textContent = this.value; renderJerryMedia();"
+                    class="w-full accent-indigo-600"
+                  />
+                </div>
+                <div>
+                  <label for="mediaOverlayRange" class="block text-[11px] font-semibold text-[#2a342d] mb-1">
+                    Contrast (<span id="overlayVal">34</span>%)
                   </label>
                   <input
                     id="mediaOverlayRange"
                     type="range"
-                    min="10"
-                    max="75"
-                    value="42"
+                    min="5"
+                    max="70"
+                    value="34"
                     oninput="document.getElementById('overlayVal').textContent = this.value; renderJerryMedia();"
-                    class="w-full accent-[#2f5241]"
+                    class="w-full accent-indigo-600"
                   />
                 </div>
               </div>
 
-              <div class="pt-2 border-t border-[#e8e5da] space-y-2">
-                <div class="text-xs font-bold text-[#1b241e]">Video Preview &amp; Export</div>
+              <div class="space-y-2.5 pt-3 border-t border-indigo-100">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="geminiEditModelSelect" class="text-xs font-bold text-indigo-950">
+                    Gemini API Model
+                  </label>
+                  <select
+                    id="geminiEditModelSelect"
+                    class="rounded-lg border border-indigo-200 bg-white px-2.5 py-1 text-xs text-[#1b241e]"
+                  >
+                    <option value="gemini-nano-banana-2.1" selected>gemini-nano-banana-2.1 (Creative Edit)</option>
+                    <option value="gemini-3-pro-image">gemini-3-pro-image (High Detail)</option>
+                    <option value="gemini-3.1-flash-lite-image">gemini-3.1-flash-lite-image (Fast Draft)</option>
+                  </select>
+                </div>
+
                 <div class="flex flex-wrap gap-2">
+                  <button
+                    id="jerryGeminiEditBtn"
+                    type="button"
+                    onclick="runJerryGeminiImageEdit()"
+                    class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer"
+                  >
+                    ✦ Edit / Generate with Gemini API
+                  </button>
+                  <button
+                    id="jerryGeminiVideoBtn"
+                    type="button"
+                    onclick="runJerryGeminiVideoPlan()"
+                    class="px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 text-indigo-900 border border-indigo-200 text-xs font-semibold transition cursor-pointer"
+                  >
+                    ▶ Gemini Video Direction
+                  </button>
+                </div>
+
+                <div class="flex flex-wrap gap-2 pt-1">
                   <button
                     id="toggleVideoBtn"
                     type="button"
@@ -605,16 +738,23 @@
               </div>
             </div>
 
-            <div class="lg:col-span-7 flex flex-col items-center justify-center p-4 rounded-xl bg-[#f5f3ec] border border-[#e6e3d8]">
-              <canvas
-                id="jerryStudioCanvas"
-                width="800"
-                height="600"
-                class="w-full max-w-[640px] rounded-xl border-2 border-[#cfc9b8] shadow-md bg-[#1b241e]"
-              ></canvas>
-              <p class="mt-2.5 text-[11px] text-[#646e67] text-center">
-                Jerry updates this preview live as you edit text, brightness, tint, or video motion.
-              </p>
+            <div class="lg:col-span-7 flex flex-col justify-between gap-3 p-4 rounded-2xl bg-white/80 border border-indigo-100">
+              <div class="flex-1 flex flex-col items-center justify-center">
+                <canvas
+                  id="jerryStudioCanvas"
+                  width="800"
+                  height="600"
+                  class="w-full max-w-[640px] rounded-2xl border-2 border-indigo-200 shadow-lg bg-[#1b241e]"
+                ></canvas>
+                <p class="mt-2.5 text-[11px] text-[#5c6575] text-center">
+                  Click <strong>✦ Edit / Generate with Gemini API</strong> to generate or transform the artwork using your Vercel <code>GEMINI_API_KEY</code>.
+                </p>
+              </div>
+
+              <pre
+                id="jerryGeminiOutputBox"
+                class="p-3 rounded-xl bg-[#181c28] text-[#e0e7ff] text-[11px] font-mono whitespace-pre-wrap max-h-36 overflow-y-auto"
+              >[Jerry · Gemini API Ready] Enter a creative edit prompt or upload a photo, then click "✦ Edit / Generate with Gemini API".</pre>
             </div>
           </div>
         </div>
@@ -737,7 +877,7 @@
             <div>
               <h2 class="font-serif-editorial text-xl font-bold text-[#1b241e]">Stapler — Handoff Packets</h2>
               <p class="text-xs sm:text-sm text-[#606a63]">
-                Completed scripture briefs, worship quote cards, captions with hashtags, and post packets ready for Emily &amp; Cindy.
+                Completed scripture briefs, Gemini-edited worship cards, captions with hashtags, and post packets ready for Emily &amp; Cindy.
               </p>
             </div>
             <button
@@ -821,8 +961,8 @@
               <div class="pt-2 border-t border-[#e8e5da] text-[11px] text-[#5e6861] space-y-1">
                 <div><span class="font-semibold text-[#1b241e]">Health check:</span> <code>GET /api/health</code></div>
                 <div><span class="font-semibold text-[#1b241e]">Publish route:</span> <code>POST /api/fb/publish</code></div>
-                <div><span class="font-semibold text-[#1b241e]">Reply route:</span> <code>POST /api/fb/reply</code></div>
-                <div><span class="font-semibold text-[#1b241e]">Monitor route:</span> <code>GET /api/fb/monitor</code></div>
+                <div><span class="font-semibold text-[#1b241e]">Gemini Edit route:</span> <code>POST /api/jerry/edit</code></div>
+                <div><span class="font-semibold text-[#1b241e]">Gemini Video route:</span> <code>POST /api/jerry/video</code></div>
               </div>
             </div>
 
@@ -865,9 +1005,9 @@
                     <button
                       type="button"
                       onclick="switchTab('media')"
-                      class="px-2.5 py-2 rounded-xl border border-[#d6d2c5] bg-[#faf9f4] hover:bg-[#f0ede3] text-[11px] font-semibold text-[#2f5241] shrink-0 cursor-pointer"
+                      class="px-2.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-[11px] font-semibold text-indigo-800 shrink-0 cursor-pointer"
                     >
-                      Edit
+                      Gemini Lab
                     </button>
                   </div>
                 </div>
@@ -956,7 +1096,7 @@
             id="jobTitleInput"
             type="text"
             required
-            placeholder="e.g. Edit morning Psalm 46:10 quote card & reel"
+            placeholder="e.g. Edit morning Psalm 46:10 quote card & reel with Gemini"
             class="w-full rounded-xl border border-[#dad6c8] bg-white px-3.5 py-2.5 text-sm text-[#1b241e] placeholder:text-[#98a19a] focus:outline-none focus:border-[#2f5241] focus:ring-2 focus:ring-[#2f5241]/15"
           />
         </div>
@@ -1062,10 +1202,10 @@
         id: 'jerry',
         name: 'Jerry',
         role: 'Media Editor',
-        engine: 'ClipCut Pro',
+        engine: 'Gemini Studio',
         status: 'Working',
-        bubbleText: 'Editing media',
-        currentTask: 'Editing scripture quote cards & worship video clips in ClipCut Pro',
+        bubbleText: 'Gemini AI',
+        currentTask: 'Editing scripture quote cards & worship reels with Gemini API',
         deskPos: { xPct: 54, yPct: 41 },
         pos: { xPct: 54, yPct: 49 },
         targetPos: { xPct: 54, yPct: 49 },
@@ -1129,8 +1269,8 @@
         },
         {
           id: 'job-2',
-          title: 'Edit Verse Card & Video Motion (Jerry)',
-          brief: 'Compose scripture quote card and motion clip in ClipCut Pro for The Worship Room.',
+          title: 'Gemini AI Verse Card & Reel (Jerry)',
+          brief: 'Generate & edit scripture quote card and motion clip via Gemini API for The Worship Room.',
           assignedTo: 'jerry',
           priority: 'Normal',
           time: '08:00 AM'
@@ -1181,7 +1321,7 @@
           id: 'auto-1',
           name: 'Morning Devotional Assembly',
           schedule: 'Daily • 07:30 AM',
-          flow: 'Eumi (Scripture) → Jerry (Graphic Card & Video) → Romel (Caption & Hashtags) → Emily (Approve)',
+          flow: 'Eumi (Scripture) → Jerry (Gemini Visual & Reel) → Romel (Caption & Hashtags) → Emily (Approve)',
           enabled: true
         },
         {
@@ -1202,7 +1342,7 @@
       dailyLogs: [
         {
           date: 'Today • Morning Drop',
-          post: 'Psalm 46:10 — Be Still & Know (Eumi + Romel)',
+          post: 'Psalm 46:10 — Be Still & Know (Eumi + Jerry + Romel)',
           reach: 'Live Sync Ready',
           engagement: 'Click Sync Live Posts',
           status: 'Connected'
@@ -1217,9 +1357,9 @@
         },
         {
           id: 'mem-2',
-          title: 'Eumi & Jerry — Scripture & Visual Standards',
+          title: 'Eumi & Jerry — Scripture & Gemini Visual Standards',
           owner: 'Eumi & Jerry',
-          content: 'Verify scripture references accurately and pair them with uncluttered, peaceful imagery, warm lighting, and legible typography.'
+          content: 'Verify scripture references accurately and pair them with luminous, peaceful Gemini-edited imagery, warm lighting, and legible typography.'
         },
         {
           id: 'mem-3',
@@ -1235,7 +1375,7 @@
           owner: 'Romel',
           stage: 'Ready for Cindy',
           caption: worshipDrafts[0],
-          meta: 'Prepared by Eumi & Romel • Approved by Emily'
+          meta: 'Prepared by Eumi, Jerry & Romel • Approved by Emily'
         },
         {
           id: 'pkt-2',
@@ -1257,27 +1397,69 @@
     };
 
     const mediaPresets = {
-      dawn: { top: '#f6c788', mid: '#d89b6a', bottom: '#2f5241', sun: '#fff1c4' },
-      twilight: { top: '#253659', mid: '#47597e', bottom: '#1b241e', sun: '#f5b935' },
-      meadow: { top: '#9cc5a1', mid: '#598c72', bottom: '#244032', sun: '#f9e79f' }
+      dawn: { top: '#f6c788', mid: '#d89b6a', bottom: '#2f5241', sun: '#fff1c4', aura: 'rgba(255, 224, 150, 0.45)' },
+      twilight: { top: '#253659', mid: '#47597e', bottom: '#1b241e', sun: '#f5b935', aura: 'rgba(139, 92, 246, 0.35)' },
+      meadow: { top: '#9cc5a1', mid: '#598c72', bottom: '#244032', sun: '#f9e79f', aura: 'rgba(110, 231, 183, 0.35)' }
     };
     let uploadedMediaImg = null;
+    let rawUploadedBase64 = '';
+    let rawUploadedMime = 'image/png';
+    let isGeminiGeneratedImage = false;
     let videoAnimId = null;
     let videoTick = 0;
 
-    function applyMediaPreset() {
-      const presetKey = document.getElementById('mediaPresetSelect')?.value || 'dawn';
-      if (presetKey === 'twilight') {
-        document.getElementById('mediaQuoteInput').value = '"Your word is a lamp for my feet, a light on my path."';
-        document.getElementById('mediaRefInput').value = 'PSALM 119:105 • EVENING WORSHIP';
-      } else if (presetKey === 'meadow') {
-        document.getElementById('mediaQuoteInput').value = '"The Lord is my shepherd, I lack nothing."';
-        document.getElementById('mediaRefInput').value = 'PSALM 23:1 • THE WORSHIP ROOM';
-      } else {
-        document.getElementById('mediaQuoteInput').value = '"Be still, and know that I am God."';
-        document.getElementById('mediaRefInput').value = 'PSALM 46:10 • THE WORSHIP ROOM';
+    function applyCreativeChip(chip) {
+      const promptEl = document.getElementById('creativePromptInput');
+      const presetEl = document.getElementById('mediaPresetSelect');
+      const quoteEl = document.getElementById('mediaQuoteInput');
+      const refEl = document.getElementById('mediaRefInput');
+      const glowEl = document.getElementById('mediaGlowRange');
+
+      if (chip === 'sunbeams') {
+        presetEl.value = 'dawn';
+        promptEl.value = 'Luminous golden sunbeams breaking over calm misty water, soft ethereal glow, reverent editorial serif typography';
+        quoteEl.value = '"Be still, and know that I am God."';
+        refEl.value = 'PSALM 46:10 • THE WORSHIP ROOM';
+        glowEl.value = '60';
+      } else if (chip === 'sanctuary') {
+        presetEl.value = 'twilight';
+        promptEl.value = 'Deep twilight sanctuary indigo sky with warm amber candlelight aura, serene peaceful worship atmosphere';
+        quoteEl.value = '"Your word is a lamp for my feet, a light on my path."';
+        refEl.value = 'PSALM 119:105 • EVENING WORSHIP';
+        glowEl.value = '55';
+      } else if (chip === 'cinema') {
+        presetEl.value = 'dawn';
+        promptEl.value = 'Warm 35mm cinema film grain aesthetic, soft sunset horizon over quiet hills, gentle bokeh light';
+        quoteEl.value = '"Cast all your anxiety on Him because He cares for you."';
+        refEl.value = '1 PETER 5:7 • THE WORSHIP ROOM';
+        glowEl.value = '48';
+      } else if (chip === 'minimal') {
+        presetEl.value = 'meadow';
+        promptEl.value = 'Luminous emerald morning meadow with soft mist, minimalist high-contrast editorial typography';
+        quoteEl.value = '"The Lord is my shepherd, I lack nothing."';
+        refEl.value = 'PSALM 23:1 • THE WORSHIP ROOM';
+        glowEl.value = '40';
       }
+
+      document.getElementById('glowVal').textContent = glowEl.value;
+      isGeminiGeneratedImage = false;
       renderJerryMedia();
+      showToast('Applied Gemini creative style preset.');
+    }
+
+    function applyPromptKeywords() {
+      const txt = (document.getElementById('creativePromptInput')?.value || '').toLowerCase();
+      const presetEl = document.getElementById('mediaPresetSelect');
+      if (txt.includes('night') || txt.includes('indigo') || txt.includes('twilight') || txt.includes('evening')) {
+        presetEl.value = 'twilight';
+      } else if (txt.includes('meadow') || txt.includes('green') || txt.includes('forest') || txt.includes('emerald')) {
+        presetEl.value = 'meadow';
+      } else {
+        presetEl.value = 'dawn';
+      }
+      isGeminiGeneratedImage = false;
+      renderJerryMedia();
+      showToast('Updated studio preview from prompt.');
     }
 
     function handleMediaUpload(event) {
@@ -1288,12 +1470,145 @@
         const img = new Image();
         img.onload = () => {
           uploadedMediaImg = img;
+          isGeminiGeneratedImage = false;
           renderJerryMedia();
           showToast(`Loaded "${file.name}" into Jerry Studio.`);
         };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
+    }
+
+    function captureUploadBase64(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      rawUploadedMime = file.type || 'image/png';
+      const reader = new FileReader();
+      reader.onload = () => {
+        const resultStr = String(reader.result || '');
+        rawUploadedBase64 = resultStr.includes(',') ? resultStr.split(',')[1] : '';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearUploadedMedia() {
+      uploadedMediaImg = null;
+      rawUploadedBase64 = '';
+      isGeminiGeneratedImage = false;
+      const input = document.getElementById('mediaUploadInput');
+      if (input) input.value = '';
+      renderJerryMedia();
+      showToast('Reset canvas to worship scene.');
+    }
+
+    function drawBase64ImageToStudioCanvas(base64Data, mime = 'image/png') {
+      const canvas = document.getElementById('jerryStudioCanvas');
+      if (!canvas || !base64Data) return;
+      const img = new Image();
+      img.onload = () => {
+        uploadedMediaImg = img;
+        isGeminiGeneratedImage = true;
+        renderJerryMedia();
+      };
+      img.src = `data:${mime};base64,${base64Data}`;
+    }
+
+    async function runJerryGeminiImageEdit() {
+      const btn = document.getElementById('jerryGeminiEditBtn');
+      const outBox = document.getElementById('jerryGeminiOutputBox');
+      const prompt = document.getElementById('creativePromptInput')?.value.trim() || '';
+      const quote = document.getElementById('mediaQuoteInput')?.value.trim() || '';
+      const verseRef = document.getElementById('mediaRefInput')?.value.trim() || '';
+      const stylePreset = document.getElementById('mediaPresetSelect')?.selectedOptions[0]?.text || 'Gemini Golden Dawn';
+      const model = document.getElementById('geminiEditModelSelect')?.value || 'gemini-nano-banana-2.1';
+
+      const jerry = getWorker('jerry');
+      jerry.status = 'Working';
+      jerry.bubbleText = 'Gemini AI';
+      jerry.currentTask = `Editing visual via ${model}`;
+      selectWorker('jerry');
+
+      const endpoint = getApiUrl('/api/jerry/edit');
+      btn.disabled = true;
+      btn.textContent = '✦ Editing with Gemini...';
+      outBox.textContent = `[Jerry] Calling ${endpoint} (${model})...`;
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt,
+            quote,
+            verseRef,
+            stylePreset,
+            model,
+            imageBase64: rawUploadedBase64 || undefined,
+            mimeType: rawUploadedMime
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok && data.ok && data.imageBase64) {
+          drawBase64ImageToStudioCanvas(data.imageBase64, data.mimeType);
+          outBox.textContent = `[Success · ${data.model}]\n${data.notes || 'Image generated and loaded into Jerry Studio.'}`;
+          showToast('Jerry edited the image with Gemini API!');
+        } else {
+          outBox.textContent = `[Gemini Edit Info]\n${data.error || 'Verify GEMINI_API_KEY in Vercel Environment Variables.'}\n${data.notes || ''}`;
+          showToast('Check Gemini API response in Jerry Studio.');
+        }
+      } catch (err) {
+        outBox.textContent = `[Error] ${err.message}`;
+        showToast('Could not reach /api/jerry/edit.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✦ Edit / Generate with Gemini API';
+      }
+    }
+
+    async function runJerryGeminiVideoPlan() {
+      const btn = document.getElementById('jerryGeminiVideoBtn');
+      const outBox = document.getElementById('jerryGeminiOutputBox');
+      const prompt = document.getElementById('creativePromptInput')?.value.trim() || '';
+      const quote = document.getElementById('mediaQuoteInput')?.value.trim() || '';
+
+      const jerry = getWorker('jerry');
+      jerry.status = 'Working';
+      jerry.bubbleText = 'Video AI';
+      jerry.currentTask = 'Generating Gemini video motion direction';
+      selectWorker('jerry');
+
+      const endpoint = getApiUrl('/api/jerry/video');
+      btn.disabled = true;
+      btn.textContent = '▶ Generating...';
+      outBox.textContent = `[Jerry] Calling ${endpoint} (gemini-omni-1.2-flash)...`;
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt,
+            quote,
+            durationSec: 8,
+            model: 'gemini-omni-1.2-flash'
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          outBox.textContent = `[Gemini Video Direction · ${data.model}]\n${data.scriptOrNotes}`;
+          if (!videoAnimId) toggleVideoPreview();
+          showToast('Jerry generated Gemini video direction & started motion preview!');
+        } else {
+          outBox.textContent = `[Video Route Info]\n${data.error || 'Verify GEMINI_API_KEY in Vercel Environment Variables.'}`;
+        }
+      } catch (err) {
+        outBox.textContent = `[Error] ${err.message}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '▶ Gemini Video Direction';
+      }
     }
 
     function wrapCanvasText(ctx, text, maxWidth) {
@@ -1325,8 +1640,9 @@
       const h = canvas.height;
       const presetKey = document.getElementById('mediaPresetSelect')?.value || 'dawn';
       const palette = mediaPresets[presetKey] || mediaPresets.dawn;
-      const brightness = Number(document.getElementById('mediaBrightnessRange')?.value || 100);
-      const overlayAlpha = Number(document.getElementById('mediaOverlayRange')?.value || 42) / 100;
+      const brightness = Number(document.getElementById('mediaBrightnessRange')?.value || 102);
+      const glowStrength = Number(document.getElementById('mediaGlowRange')?.value || 45) / 100;
+      const overlayAlpha = Number(document.getElementById('mediaOverlayRange')?.value || 34) / 100;
       const quote = document.getElementById('mediaQuoteInput')?.value || '';
       const refText = document.getElementById('mediaRefInput')?.value || '';
 
@@ -1349,12 +1665,12 @@
 
         const driftX = videoAnimId ? Math.sin(videoTick * 0.03) * 24 : 0;
         ctx.fillStyle = palette.sun;
-        ctx.globalAlpha = 0.72;
+        ctx.globalAlpha = 0.76;
         ctx.beginPath();
-        ctx.arc(w * 0.5 + driftX, h * 0.36, Math.min(w, h) * 0.11, 0, Math.PI * 2);
+        ctx.arc(w * 0.5 + driftX, h * 0.35, Math.min(w, h) * 0.11, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.globalAlpha = 0.85;
+        ctx.globalAlpha = 0.86;
         ctx.fillStyle = palette.bottom;
         ctx.beginPath();
         ctx.moveTo(0, h * 0.65);
@@ -1367,28 +1683,41 @@
       }
       ctx.restore();
 
-      ctx.fillStyle = `rgba(18, 26, 21, ${overlayAlpha})`;
-      ctx.fillRect(0, 0, w, h);
+      if (glowStrength > 0) {
+        const radial = ctx.createRadialGradient(w * 0.5, h * 0.35, 20, w * 0.5, h * 0.4, w * 0.65);
+        radial.addColorStop(0, palette.aura);
+        radial.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.save();
+        ctx.globalAlpha = glowStrength;
+        ctx.fillStyle = radial;
+        ctx.fillRect(0, 0, w, h);
+        ctx.restore();
+      }
 
-      ctx.strokeStyle = 'rgba(245, 185, 53, 0.45)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(26, 26, w - 52, h - 52);
+      if (!isGeminiGeneratedImage) {
+        ctx.fillStyle = `rgba(18, 26, 21, ${overlayAlpha})`;
+        ctx.fillRect(0, 0, w, h);
 
-      const pulseY = videoAnimId ? Math.sin(videoTick * 0.05) * 4 : 0;
-      ctx.fillStyle = '#ffffff';
-      ctx.textAlign = 'center';
-      ctx.font = `600 ${ratio === '16:9' ? 30 : 36}px Newsreader, Georgia, serif`;
-      const lines = wrapCanvasText(ctx, quote, w - 130);
-      const lineHeight = ratio === '16:9' ? 40 : 48;
-      const startY = h * 0.46 - ((lines.length - 1) * lineHeight) / 2 + pulseY;
-      lines.forEach((line, i) => {
-        ctx.fillText(line, w / 2, startY + i * lineHeight);
-      });
+        ctx.strokeStyle = 'rgba(245, 185, 53, 0.48)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(26, 26, w - 52, h - 52);
 
-      if (refText.trim()) {
-        ctx.fillStyle = '#f5b935';
-        ctx.font = '700 14px Inter, sans-serif';
-        ctx.fillText(refText.trim().toUpperCase(), w / 2, startY + lines.length * lineHeight + 18);
+        const pulseY = videoAnimId ? Math.sin(videoTick * 0.05) * 4 : 0;
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.font = `600 ${ratio === '16:9' ? 30 : 36}px Newsreader, Georgia, serif`;
+        const lines = wrapCanvasText(ctx, quote, w - 130);
+        const lineHeight = ratio === '16:9' ? 40 : 48;
+        const startY = h * 0.46 - ((lines.length - 1) * lineHeight) / 2 + pulseY;
+        lines.forEach((line, i) => {
+          ctx.fillText(line, w / 2, startY + i * lineHeight);
+        });
+
+        if (refText.trim()) {
+          ctx.fillStyle = '#f5b935';
+          ctx.font = '700 14px Inter, sans-serif';
+          ctx.fillText(refText.trim().toUpperCase(), w / 2, startY + lines.length * lineHeight + 18);
+        }
       }
     }
 
@@ -1452,7 +1781,7 @@
       const canvas = document.getElementById('jerryStudioCanvas');
       if (!canvas) return;
       const link = document.createElement('a');
-      link.download = 'worship-room-card.png';
+      link.download = 'worship-room-gemini-card.png';
       link.href = canvas.toDataURL('image/png');
       link.click();
       showToast('Downloaded edited worship image (.png).');
@@ -1467,7 +1796,7 @@
       }
       selectWorker('jerry');
       switchTab('facebook');
-      showToast('Sent Jerry’s edited scripture text to the Facebook post composer.');
+      showToast('Sent Jerry’s scripture reflection to the Facebook post composer.');
     }
 
     function getApiUrl(routePath) {
