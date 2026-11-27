@@ -167,6 +167,15 @@
 
       <button
         type="button"
+        onclick="switchTab('media')"
+        class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white hover:bg-[#faf9f5] text-[#1b241e] border border-[#dcd8cb] text-xs sm:text-sm font-medium transition cursor-pointer"
+        title="Open Jerry's Image & Video Studio"
+      >
+        <span>Jerry Studio</span>
+      </button>
+
+      <button
+        type="button"
         onclick="switchTab('facebook')"
         class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white hover:bg-[#faf9f5] text-[#1b241e] border border-[#dcd8cb] text-xs sm:text-sm font-medium transition cursor-pointer"
         title="Connect & test The Worship Room Facebook Page"
@@ -220,6 +229,21 @@
               </svg>
               <span>Home</span>
             </span>
+          </button>
+
+          <button
+            data-tab="media"
+            type="button"
+            onclick="switchTab('media')"
+            class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-[#555f58] hover:bg-[#f2f0e8] hover:text-[#1b241e] transition cursor-pointer"
+          >
+            <span class="flex items-center gap-2.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+              <span>Media Studio</span>
+            </span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#e9efe9] text-[#2f5241]">Jerry</span>
           </button>
 
           <button
@@ -339,7 +363,6 @@
 
       <section id="tab-home" class="space-y-4">
         <div class="relative rounded-2xl border-2 border-[#dcd8cb] bg-[#f2efe6] p-2 sm:p-3 shadow-sm overflow-hidden">
-
           <div
             id="officeFloorContainer"
             class="relative w-full h-[510px] sm:h-[560px] md:h-[600px] rounded-xl office-tile-bg border-2 border-[#7b6e59] overflow-hidden select-none shadow-inner"
@@ -381,6 +404,13 @@
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="switchTab('media')"
+                class="px-3 py-1.5 rounded-lg border border-[#dcd8cb] hover:bg-[#f7f5ee] text-[#1b241e] text-xs font-medium transition cursor-pointer"
+              >
+                Open Media Studio
+              </button>
               <button
                 id="summaryAssignBtn"
                 type="button"
@@ -430,6 +460,161 @@
               <button type="button" onclick="switchTab('facebook')" class="font-medium text-[#2f5241] hover:underline cursor-pointer">
                 Publish to FB →
               </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-media" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-[#e4e1d5] p-4 sm:p-5 space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-[#efede5]">
+            <div>
+              <h2 class="font-serif-editorial text-xl font-bold text-[#1b241e]">Jerry's Image &amp; Video Studio — ClipCut Pro</h2>
+              <p class="text-xs sm:text-sm text-[#606a63]">
+                Edit scripture quote cards, apply calm lighting &amp; overlays, and preview or record animated worship video slideshows for <strong>The Worship Room</strong>.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="sendMediaToPostComposer()"
+                class="px-3.5 py-2 rounded-lg bg-[#2f5241] hover:bg-[#244032] text-white text-xs font-semibold transition cursor-pointer"
+              >
+                Use in Facebook Post →
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 space-y-4 p-4 rounded-xl bg-[#faf9f4] border border-[#e6e3d8]">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="mediaPresetSelect" class="block text-xs font-semibold text-[#2a342d] mb-1">Worship Scene</label>
+                  <select id="mediaPresetSelect" onchange="applyMediaPreset()" class="w-full rounded-lg border border-[#d6d2c5] bg-white px-2.5 py-2 text-xs text-[#1b241e]">
+                    <option value="dawn">Golden Dawn &amp; Mist</option>
+                    <option value="twilight">Evening Worship Indigo</option>
+                    <option value="meadow">Warm Meadow Sanctuary</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="mediaFormatSelect" class="block text-xs font-semibold text-[#2a342d] mb-1">Aspect Ratio</label>
+                  <select id="mediaFormatSelect" onchange="renderJerryMedia()" class="w-full rounded-lg border border-[#d6d2c5] bg-white px-2.5 py-2 text-xs text-[#1b241e]">
+                    <option value="4:3" selected>4:3 Feed Card</option>
+                    <option value="16:9">16:9 Video / Banner</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="mediaUploadInput" class="block text-xs font-semibold text-[#2a342d] mb-1">
+                  Upload Image from Device (Optional)
+                </label>
+                <input
+                  id="mediaUploadInput"
+                  type="file"
+                  accept="image/*"
+                  onchange="handleMediaUpload(event)"
+                  class="w-full rounded-lg border border-[#d6d2c5] bg-white px-2.5 py-1.5 text-xs text-[#1b241e]"
+                />
+              </div>
+
+              <div>
+                <label for="mediaQuoteInput" class="block text-xs font-semibold text-[#2a342d] mb-1">
+                  Scripture / Overlay Text
+                </label>
+                <textarea
+                  id="mediaQuoteInput"
+                  rows="3"
+                  oninput="renderJerryMedia()"
+                  class="w-full rounded-xl border border-[#d6d2c5] bg-white px-3 py-2 text-xs text-[#1b241e]"
+                >"Be still, and know that I am God."</textarea>
+              </div>
+
+              <div>
+                <label for="mediaRefInput" class="block text-xs font-semibold text-[#2a342d] mb-1">
+                  Verse / Footer Tagline
+                </label>
+                <input
+                  id="mediaRefInput"
+                  type="text"
+                  value="PSALM 46:10 • THE WORSHIP ROOM"
+                  oninput="renderJerryMedia()"
+                  class="w-full rounded-lg border border-[#d6d2c5] bg-white px-3 py-2 text-xs text-[#1b241e]"
+                />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="mediaBrightnessRange" class="block text-xs font-semibold text-[#2a342d] mb-1">
+                    Brightness (<span id="brightnessVal">100</span>%)
+                  </label>
+                  <input
+                    id="mediaBrightnessRange"
+                    type="range"
+                    min="65"
+                    max="130"
+                    value="100"
+                    oninput="document.getElementById('brightnessVal').textContent = this.value; renderJerryMedia();"
+                    class="w-full accent-[#2f5241]"
+                  />
+                </div>
+                <div>
+                  <label for="mediaOverlayRange" class="block text-xs font-semibold text-[#2a342d] mb-1">
+                    Overlay Tint (<span id="overlayVal">42</span>%)
+                  </label>
+                  <input
+                    id="mediaOverlayRange"
+                    type="range"
+                    min="10"
+                    max="75"
+                    value="42"
+                    oninput="document.getElementById('overlayVal').textContent = this.value; renderJerryMedia();"
+                    class="w-full accent-[#2f5241]"
+                  />
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-[#e8e5da] space-y-2">
+                <div class="text-xs font-bold text-[#1b241e]">Video Preview &amp; Export</div>
+                <div class="flex flex-wrap gap-2">
+                  <button
+                    id="toggleVideoBtn"
+                    type="button"
+                    onclick="toggleVideoPreview()"
+                    class="px-3 py-1.5 rounded-lg bg-[#2f5241] hover:bg-[#244032] text-white text-xs font-medium transition cursor-pointer"
+                  >
+                    Play Video Motion
+                  </button>
+                  <button
+                    id="recordVideoBtn"
+                    type="button"
+                    onclick="recordVideoClip()"
+                    class="px-3 py-1.5 rounded-lg bg-[#f5b935] hover:bg-[#eab028] text-[#1b241e] text-xs font-semibold border border-[#dfa21d] transition cursor-pointer"
+                  >
+                    Record 5s Video
+                  </button>
+                  <button
+                    type="button"
+                    onclick="downloadEditedImage()"
+                    class="px-3 py-1.5 rounded-lg border border-[#d6d2c5] bg-white hover:bg-[#f3f1e9] text-[#1b241e] text-xs font-medium transition cursor-pointer"
+                  >
+                    Download PNG
+                  </button>
+                </div>
+                <div id="videoDownloadSlot" class="text-xs text-[#2f5241]"></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col items-center justify-center p-4 rounded-xl bg-[#f5f3ec] border border-[#e6e3d8]">
+              <canvas
+                id="jerryStudioCanvas"
+                width="800"
+                height="600"
+                class="w-full max-w-[640px] rounded-xl border-2 border-[#cfc9b8] shadow-md bg-[#1b241e]"
+              ></canvas>
+              <p class="mt-2.5 text-[11px] text-[#646e67] text-center">
+                Jerry updates this preview live as you edit text, brightness, tint, or video motion.
+              </p>
             </div>
           </div>
         </div>
@@ -668,14 +853,23 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label for="fbImageUrl" class="block text-xs font-semibold text-[#2a342d] mb-1">
-                    Optional Image URL (Jerry)
+                    Public HTTPS Image URL (Jerry)
                   </label>
-                  <input
-                    id="fbImageUrl"
-                    type="text"
-                    placeholder="https://... (optional public HTTPS image URL)"
-                    class="w-full rounded-xl border border-[#d6d2c5] bg-white px-3 py-2 text-xs text-[#1b241e]"
-                  />
+                  <div class="flex gap-1.5">
+                    <input
+                      id="fbImageUrl"
+                      type="text"
+                      placeholder="https://... (public HTTPS image URL)"
+                      class="w-full rounded-xl border border-[#d6d2c5] bg-white px-3 py-2 text-xs text-[#1b241e]"
+                    />
+                    <button
+                      type="button"
+                      onclick="switchTab('media')"
+                      class="px-2.5 py-2 rounded-xl border border-[#d6d2c5] bg-[#faf9f4] hover:bg-[#f0ede3] text-[11px] font-semibold text-[#2f5241] shrink-0 cursor-pointer"
+                    >
+                      Edit
+                    </button>
+                  </div>
                 </div>
                 <div>
                   <label for="fbScheduleDelay" class="block text-xs font-semibold text-[#2a342d] mb-1">
@@ -762,7 +956,7 @@
             id="jobTitleInput"
             type="text"
             required
-            placeholder="e.g. Prepare evening Psalm reflection & prayer card"
+            placeholder="e.g. Edit morning Psalm 46:10 quote card & reel"
             class="w-full rounded-xl border border-[#dad6c8] bg-white px-3.5 py-2.5 text-sm text-[#1b241e] placeholder:text-[#98a19a] focus:outline-none focus:border-[#2f5241] focus:ring-2 focus:ring-[#2f5241]/15"
           />
         </div>
@@ -871,7 +1065,7 @@
         engine: 'ClipCut Pro',
         status: 'Working',
         bubbleText: 'Editing media',
-        currentTask: 'Formatting scripture quote cards & worship clip overlays',
+        currentTask: 'Editing scripture quote cards & worship video clips in ClipCut Pro',
         deskPos: { xPct: 54, yPct: 41 },
         pos: { xPct: 54, yPct: 49 },
         targetPos: { xPct: 54, yPct: 49 },
@@ -935,8 +1129,8 @@
         },
         {
           id: 'job-2',
-          title: 'Clean Verse Graphic Card (Jerry)',
-          brief: 'Format readable typography with calm warm spacing for mobile feed.',
+          title: 'Edit Verse Card & Video Motion (Jerry)',
+          brief: 'Compose scripture quote card and motion clip in ClipCut Pro for The Worship Room.',
           assignedTo: 'jerry',
           priority: 'Normal',
           time: '08:00 AM'
@@ -987,7 +1181,7 @@
           id: 'auto-1',
           name: 'Morning Devotional Assembly',
           schedule: 'Daily • 07:30 AM',
-          flow: 'Eumi (Scripture) → Jerry (Graphic Card) → Romel (Caption & Hashtags) → Emily (Approve)',
+          flow: 'Eumi (Scripture) → Jerry (Graphic Card & Video) → Romel (Caption & Hashtags) → Emily (Approve)',
           enabled: true
         },
         {
@@ -1025,7 +1219,7 @@
           id: 'mem-2',
           title: 'Eumi & Jerry — Scripture & Visual Standards',
           owner: 'Eumi & Jerry',
-          content: 'Verify scripture references accurately and pair them with uncluttered, peaceful imagery and legible typography.'
+          content: 'Verify scripture references accurately and pair them with uncluttered, peaceful imagery, warm lighting, and legible typography.'
         },
         {
           id: 'mem-3',
@@ -1061,6 +1255,220 @@
         }
       ]
     };
+
+    const mediaPresets = {
+      dawn: { top: '#f6c788', mid: '#d89b6a', bottom: '#2f5241', sun: '#fff1c4' },
+      twilight: { top: '#253659', mid: '#47597e', bottom: '#1b241e', sun: '#f5b935' },
+      meadow: { top: '#9cc5a1', mid: '#598c72', bottom: '#244032', sun: '#f9e79f' }
+    };
+    let uploadedMediaImg = null;
+    let videoAnimId = null;
+    let videoTick = 0;
+
+    function applyMediaPreset() {
+      const presetKey = document.getElementById('mediaPresetSelect')?.value || 'dawn';
+      if (presetKey === 'twilight') {
+        document.getElementById('mediaQuoteInput').value = '"Your word is a lamp for my feet, a light on my path."';
+        document.getElementById('mediaRefInput').value = 'PSALM 119:105 • EVENING WORSHIP';
+      } else if (presetKey === 'meadow') {
+        document.getElementById('mediaQuoteInput').value = '"The Lord is my shepherd, I lack nothing."';
+        document.getElementById('mediaRefInput').value = 'PSALM 23:1 • THE WORSHIP ROOM';
+      } else {
+        document.getElementById('mediaQuoteInput').value = '"Be still, and know that I am God."';
+        document.getElementById('mediaRefInput').value = 'PSALM 46:10 • THE WORSHIP ROOM';
+      }
+      renderJerryMedia();
+    }
+
+    function handleMediaUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          uploadedMediaImg = img;
+          renderJerryMedia();
+          showToast(`Loaded "${file.name}" into Jerry Studio.`);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const words = String(text || '').split(/\s+/).filter(Boolean);
+      const lines = [];
+      let current = '';
+      for (const word of words) {
+        const test = current ? `${current} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && current) {
+          lines.push(current);
+          current = word;
+        } else {
+          current = test;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function renderJerryMedia() {
+      const canvas = document.getElementById('jerryStudioCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const ratio = document.getElementById('mediaFormatSelect')?.value || '4:3';
+      canvas.width = 800;
+      canvas.height = ratio === '16:9' ? 450 : 600;
+
+      const w = canvas.width;
+      const h = canvas.height;
+      const presetKey = document.getElementById('mediaPresetSelect')?.value || 'dawn';
+      const palette = mediaPresets[presetKey] || mediaPresets.dawn;
+      const brightness = Number(document.getElementById('mediaBrightnessRange')?.value || 100);
+      const overlayAlpha = Number(document.getElementById('mediaOverlayRange')?.value || 42) / 100;
+      const quote = document.getElementById('mediaQuoteInput')?.value || '';
+      const refText = document.getElementById('mediaRefInput')?.value || '';
+
+      ctx.save();
+      ctx.filter = `brightness(${brightness}%)`;
+
+      if (uploadedMediaImg) {
+        const scale = Math.max(w / uploadedMediaImg.width, h / uploadedMediaImg.height);
+        const zoom = videoAnimId ? 1 + Math.sin(videoTick * 0.04) * 0.03 : 1;
+        const dw = uploadedMediaImg.width * scale * zoom;
+        const dh = uploadedMediaImg.height * scale * zoom;
+        ctx.drawImage(uploadedMediaImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      } else {
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, palette.top);
+        grad.addColorStop(0.55, palette.mid);
+        grad.addColorStop(1, palette.bottom);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        const driftX = videoAnimId ? Math.sin(videoTick * 0.03) * 24 : 0;
+        ctx.fillStyle = palette.sun;
+        ctx.globalAlpha = 0.72;
+        ctx.beginPath();
+        ctx.arc(w * 0.5 + driftX, h * 0.36, Math.min(w, h) * 0.11, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.globalAlpha = 0.85;
+        ctx.fillStyle = palette.bottom;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.65);
+        ctx.quadraticCurveTo(w * 0.3, h * 0.52, w * 0.65, h * 0.64);
+        ctx.lineTo(w, h * 0.58);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      ctx.fillStyle = `rgba(18, 26, 21, ${overlayAlpha})`;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(245, 185, 53, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(26, 26, w - 52, h - 52);
+
+      const pulseY = videoAnimId ? Math.sin(videoTick * 0.05) * 4 : 0;
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.font = `600 ${ratio === '16:9' ? 30 : 36}px Newsreader, Georgia, serif`;
+      const lines = wrapCanvasText(ctx, quote, w - 130);
+      const lineHeight = ratio === '16:9' ? 40 : 48;
+      const startY = h * 0.46 - ((lines.length - 1) * lineHeight) / 2 + pulseY;
+      lines.forEach((line, i) => {
+        ctx.fillText(line, w / 2, startY + i * lineHeight);
+      });
+
+      if (refText.trim()) {
+        ctx.fillStyle = '#f5b935';
+        ctx.font = '700 14px Inter, sans-serif';
+        ctx.fillText(refText.trim().toUpperCase(), w / 2, startY + lines.length * lineHeight + 18);
+      }
+    }
+
+    function toggleVideoPreview() {
+      const btn = document.getElementById('toggleVideoBtn');
+      if (videoAnimId) {
+        cancelAnimationFrame(videoAnimId);
+        videoAnimId = null;
+        btn.textContent = 'Play Video Motion';
+        renderJerryMedia();
+      } else {
+        btn.textContent = 'Pause Motion';
+        const step = () => {
+          videoTick += 1;
+          renderJerryMedia();
+          videoAnimId = requestAnimationFrame(step);
+        };
+        videoAnimId = requestAnimationFrame(step);
+      }
+    }
+
+    function recordVideoClip() {
+      const canvas = document.getElementById('jerryStudioCanvas');
+      const slot = document.getElementById('videoDownloadSlot');
+      const btn = document.getElementById('recordVideoBtn');
+      if (!canvas || !canvas.captureStream || typeof MediaRecorder === 'undefined') {
+        showToast('Video recording is not supported in this browser.');
+        return;
+      }
+
+      if (!videoAnimId) toggleVideoPreview();
+      const stream = canvas.captureStream(24);
+      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+        ? 'video/webm;codecs=vp9'
+        : 'video/webm';
+      const recorder = new MediaRecorder(stream, { mimeType });
+      const chunks = [];
+
+      recorder.ondataavailable = e => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+      recorder.onstop = () => {
+        if (videoAnimId) toggleVideoPreview();
+        btn.disabled = false;
+        btn.textContent = 'Record 5s Video';
+        const blob = new Blob(chunks, { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        slot.innerHTML = `<a href="${url}" download="worship-room-clip.webm" class="font-semibold underline text-[#2f5241]">Download Recorded Video Clip (.webm)</a>`;
+        showToast('Recorded 5-second worship video clip!');
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'Recording 5s...';
+      recorder.start();
+      setTimeout(() => {
+        if (recorder.state !== 'inactive') recorder.stop();
+      }, 5000);
+    }
+
+    function downloadEditedImage() {
+      const canvas = document.getElementById('jerryStudioCanvas');
+      if (!canvas) return;
+      const link = document.createElement('a');
+      link.download = 'worship-room-card.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Downloaded edited worship image (.png).');
+    }
+
+    function sendMediaToPostComposer() {
+      const quote = document.getElementById('mediaQuoteInput')?.value || '';
+      const refText = document.getElementById('mediaRefInput')?.value || '';
+      const currentMsg = document.getElementById('fbPostMessage')?.value || '';
+      if (!currentMsg.includes(quote) && quote) {
+        document.getElementById('fbPostMessage').value = `${quote} — ${refText}\n\n${currentMsg}`;
+      }
+      selectWorker('jerry');
+      switchTab('facebook');
+      showToast('Sent Jerry’s edited scripture text to the Facebook post composer.');
+    }
 
     function getApiUrl(routePath) {
       const customBase = (document.getElementById('backendUrlInput')?.value.trim() || state.backendUrl || '').replace(/\/+$/, '');
@@ -1108,156 +1516,34 @@
       if (!decor) return;
       decor.innerHTML = `
         <div class="office-upper-wall absolute inset-x-0 top-0 h-[21%]"></div>
-
         <div class="absolute top-2.5 left-[13%] w-16 sm:w-20 h-9 bg-[#9fd6f5] border-2 border-[#5c5243] rounded-2xs flex shadow-2xs">
-          <div class="w-1/2 border-r border-[#5c5243] relative">
-            <span class="block w-3 h-1 bg-white/85 rounded-2xs mt-2 ml-2"></span>
-          </div>
-          <div class="w-1/2 relative">
-            <span class="block w-4 h-1 bg-white/85 rounded-2xs mt-4 ml-1"></span>
-          </div>
+          <div class="w-1/2 border-r border-[#5c5243] relative"><span class="block w-3 h-1 bg-white/85 rounded-2xs mt-2 ml-2"></span></div>
+          <div class="w-1/2 relative"><span class="block w-4 h-1 bg-white/85 rounded-2xs mt-4 ml-1"></span></div>
         </div>
-
         <div class="hidden sm:flex absolute top-2.5 left-[33%] w-20 h-9 bg-[#9fd6f5] border-2 border-[#5c5243] rounded-2xs shadow-2xs">
-          <div class="w-1/2 border-r border-[#5c5243] relative">
-            <span class="block w-3 h-1 bg-white/85 rounded-2xs mt-3 ml-2"></span>
-          </div>
+          <div class="w-1/2 border-r border-[#5c5243] relative"><span class="block w-3 h-1 bg-white/85 rounded-2xs mt-3 ml-2"></span></div>
           <div class="w-1/2"></div>
         </div>
-
         <div class="hidden md:flex absolute top-2.5 left-[55%] w-20 h-9 bg-[#9fd6f5] border-2 border-[#5c5243] rounded-2xs shadow-2xs">
           <div class="w-1/2 border-r border-[#5c5243]"></div>
-          <div class="w-1/2 relative">
-            <span class="block w-3.5 h-1 bg-white/85 rounded-2xs mt-2.5 ml-2"></span>
-          </div>
+          <div class="w-1/2 relative"><span class="block w-3.5 h-1 bg-white/85 rounded-2xs mt-2.5 ml-2"></span></div>
         </div>
-
         <div class="hidden sm:flex absolute top-2.5 right-[13%] w-20 h-9 bg-[#9fd6f5] border-2 border-[#5c5243] rounded-2xs shadow-2xs">
           <div class="w-1/2 border-r border-[#5c5243]"></div>
           <div class="w-1/2"></div>
         </div>
-
         <div class="absolute top-2 left-[24.5%] w-10 sm:w-11 h-[19%] bg-[#8c5d37] border-2 border-[#4d3119] rounded-t-2xs flex items-center justify-end pr-1">
           <span class="w-1.5 h-1.5 rounded-full bg-[#f5c938]"></span>
         </div>
-        <div class="hidden sm:flex flex-col justify-between absolute top-3 left-[29%] w-5 h-7 bg-white border border-[#4d3119] p-0.5 shadow-2xs">
-          <span class="h-2.5 bg-[#f48fb1]"></span>
-          <span class="h-1.5 bg-[#f5c938]"></span>
-        </div>
-
-        <div class="hidden sm:block absolute top-2.5 left-[44.5%] w-20 h-9 bg-white border-2 border-[#6e6456] rounded-2xs p-1.5 shadow-2xs">
-          <div class="h-1 w-11 bg-[#4da6ff] rounded-2xs mb-1"></div>
-          <div class="h-1 w-13 bg-[#ec4899] rounded-2xs mb-1"></div>
-          <div class="h-1 w-8 bg-[#22c55e] rounded-2xs mb-1"></div>
-          <div class="w-3 h-2 bg-[#f5c938] ml-auto"></div>
-        </div>
-
-        <div class="hidden md:flex items-start gap-1.5 absolute top-3 left-[67%]">
-          <div class="w-5 h-6 bg-white border border-[#4d3119] p-0.5">
-            <div class="h-2.5 bg-[#f5c938] mb-0.5"></div>
-            <div class="h-1.5 bg-[#4da6ff]"></div>
-          </div>
-          <div class="w-5 h-5 bg-white border border-[#4d3119] flex items-center justify-center">
-            <span class="w-0.5 h-2 bg-[#232924] -rotate-12"></span>
-          </div>
-        </div>
-
-        <div class="hidden sm:flex gap-1.5 absolute top-[15%] right-[29%]">
-          <div class="w-6 h-10 bg-[#8b959e] border-2 border-[#454c52] rounded-2xs flex flex-col justify-around p-0.5">
-            <span class="h-0.5 w-2.5 bg-[#454c52] mx-auto"></span>
-            <span class="h-0.5 w-2.5 bg-[#454c52] mx-auto"></span>
-            <span class="h-0.5 w-2.5 bg-[#454c52] mx-auto"></span>
-          </div>
-          <div class="w-6 h-10 bg-[#8b959e] border-2 border-[#454c52] rounded-2xs flex flex-col justify-around p-0.5">
-            <span class="h-0.5 w-2.5 bg-[#454c52] mx-auto"></span>
-            <span class="h-0.5 w-2.5 bg-[#454c52] mx-auto"></span>
-            <span class="h-0.5 w-2.5 bg-[#454c52] mx-auto"></span>
-          </div>
-        </div>
-
-        <div class="hidden sm:grid grid-cols-5 gap-0.5 absolute top-[14%] right-2.5 w-16 h-10 bg-[#7a4b2a] border-2 border-[#422612] p-1 rounded-2xs">
-          <span class="bg-[#ef4444]"></span>
-          <span class="bg-[#f59e0b]"></span>
-          <span class="bg-[#10b981]"></span>
-          <span class="bg-[#3b82f6]"></span>
-          <span class="bg-[#ec4899]"></span>
-        </div>
-
-        <div class="hidden sm:block absolute top-[21%] right-2 w-[25%] h-[34%] border-l-2 border-b-2 border-[#78b8d4]/85 bg-[#dff1f8]/25">
+        <div class="hidden sm:block absolute top-21% right-2 w-[25%] h-[34%] border-l-2 border-b-2 border-[#78b8d4]/85 bg-[#dff1f8]/25">
           <div class="mt-1.5 mr-1.5 text-right">
-            <span class="inline-block px-1.5 py-0.5 rounded bg-white/85 border border-[#8ab8cc] text-[9px] font-bold text-[#2b3a32]">
-              Manager's Office
-            </span>
-          </div>
-          <div class="absolute top-[42%] left-1/2 -translate-x-1/2 flex flex-col items-center">
-            <div class="w-6 h-4 bg-[#2d3436] border border-[#1e272e] rounded-2xs mb-0.5"></div>
-            <div class="w-14 h-5 bg-[#b88655] border-2 border-[#6e4b2a] rounded-2xs flex items-center justify-end pr-1">
-              <span class="w-1.5 h-2 bg-[#f5c938] border border-[#8c6514]"></span>
-            </div>
+            <span class="inline-block px-1.5 py-0.5 rounded bg-white/85 border border-[#8ab8cc] text-[9px] font-bold text-[#2b3a32]">Manager's Office</span>
           </div>
         </div>
-
         <div class="absolute top-[15%] left-2">${createPixelPlantSVG(28)}</div>
         <div class="hidden sm:block absolute top-[62%] right-2.5">${createPixelPlantSVG(28)}</div>
         <div class="absolute bottom-2.5 left-2">${createPixelPlantSVG(28)}</div>
-        <div class="hidden sm:block absolute bottom-2.5 left-[26.5%]">${createPixelPlantSVG(28)}</div>
-        <div class="hidden md:block absolute bottom-2.5 right-2.5">${createPixelPlantSVG(28)}</div>
-
-        <div class="absolute top-[35%] left-2.5 w-6 h-11 flex flex-col items-center">
-          <div class="w-4 h-4 bg-[#9fd6f5] border border-[#4a6b7c] rounded-t-2xs"></div>
-          <div class="w-6 h-7 bg-[#e5e7eb] border-2 border-[#4b5563] rounded-2xs flex flex-col items-center justify-center gap-1">
-            <span class="w-3 h-0.5 bg-[#3b82f6]"></span>
-            <span class="w-3 h-0.5 bg-[#ef4444]"></span>
-          </div>
-        </div>
-
-        <div class="hidden sm:flex flex-col items-center absolute top-[51%] left-2 w-7 h-12 bg-[#374151] border-2 border-[#111827] rounded-t-md p-1 shadow-2xs">
-          <div class="w-full h-4 bg-[#1e1b4b] border border-[#a855f7] flex items-center justify-center gap-0.5">
-            <span class="w-1 h-1 bg-[#f59e0b]"></span>
-            <span class="w-1 h-1 bg-[#22d3ee]"></span>
-          </div>
-          <div class="w-full h-1.5 bg-[#ec4899] my-0.5"></div>
-          <div class="grid grid-cols-2 gap-0.5 w-full flex-1">
-            <span class="bg-[#6366f1]"></span>
-            <span class="bg-[#f43f5e]"></span>
-          </div>
-        </div>
-
-        <div class="hidden sm:block lounge-striped-rug absolute bottom-9 left-[7%] w-28 sm:w-32 h-28 sm:h-32 rounded-2xs shadow-2xs">
-          <div class="flex items-center justify-around pt-6 px-2">
-            <span class="w-5 h-4 bg-[#f472b6] border-2 border-[#9d174d] rounded-2xs"></span>
-            <span class="w-5 h-4 bg-[#f472b6] border-2 border-[#9d174d] rounded-2xs"></span>
-          </div>
-        </div>
-        <div class="hidden sm:flex items-end justify-between absolute bottom-3 left-[8.5%] w-24 h-6 bg-[#4b89dc] border-2 border-[#23487a] rounded-t-2xs px-1">
-          <span class="w-4 h-3 bg-[#60a5fa] border border-[#23487a]"></span>
-          <span class="w-4 h-3 bg-[#60a5fa] border border-[#23487a]"></span>
-        </div>
-
-        <div class="hidden md:flex flex-col items-center absolute bottom-10 right-[11%]">
-          <div class="flex gap-2 mb-0.5">
-            <span class="w-3.5 h-2.5 bg-[#4b5563] border border-[#1f2937] rounded-t-2xs"></span>
-            <span class="w-3.5 h-2.5 bg-[#4b5563] border border-[#1f2937] rounded-t-2xs"></span>
-            <span class="w-3.5 h-2.5 bg-[#4b5563] border border-[#1f2937] rounded-t-2xs"></span>
-            <span class="w-3.5 h-2.5 bg-[#4b5563] border border-[#1f2937] rounded-t-2xs"></span>
-          </div>
-          <div class="w-28 h-10 bg-[#dfd8c5] border-2 border-[#4b5563] rounded-2xs flex items-center justify-around px-2 shadow-2xs">
-            <span class="w-3 h-2 bg-white border border-[#9ca3af]"></span>
-            <span class="w-2.5 h-2 bg-[#f5c938]"></span>
-            <span class="w-3 h-3 bg-[#1f2937]"></span>
-          </div>
-          <div class="flex gap-2 mt-0.5">
-            <span class="w-3.5 h-2.5 bg-[#4b5563] border border-[#1f2937] rounded-b-2xs"></span>
-            <span class="w-3.5 h-2.5 bg-[#4b5563] border border-[#1f2937] rounded-b-2xs"></span>
-            <span class="w-3.5 h-2.5 bg-[#4b5563] border border-[#1f2937] rounded-b-2xs"></span>
-            <span class="w-3.5 h-2.5 bg-[#4b5563] border border-[#1f2937] rounded-b-2xs"></span>
-          </div>
-        </div>
-
-        <div class="hidden md:flex flex-col items-center justify-center absolute bottom-3 right-[9.5%] w-7 h-6 bg-[#e5e7eb] border-2 border-[#374151] rounded-2xs">
-          <span class="w-3 h-1 bg-[#1f2937] mb-0.5"></span>
-          <span class="w-4 h-1 bg-white border border-[#9ca3af]"></span>
-        </div>
+        <div class="hidden sm:block lounge-striped-rug absolute bottom-9 left-[7%] w-28 sm:w-32 h-28 sm:h-32 rounded-2xs shadow-2xs"></div>
       `;
     }
 
@@ -1275,10 +1561,7 @@
           >
             <div class="w-7 h-5 bg-[#2d3436] border-2 border-[#1e272e] rounded-t-2xs flex items-center justify-center mb-0.5 shadow-2xs">
               <div class="w-4 h-2.5 ${hasMonitorDoc ? 'bg-[#e8f4ff] p-0.5 flex flex-col justify-center gap-0.5' : (agent.status === 'Working' ? 'bg-[#54a0ff]' : 'bg-[#dfe6e9]')}">
-                ${hasMonitorDoc ? `
-                  <span class="h-0.5 w-2.5 bg-[#3b82f6]"></span>
-                  <span class="h-0.5 w-2 bg-[#f59e0b]"></span>
-                ` : ''}
+                ${hasMonitorDoc ? `<span class="h-0.5 w-2.5 bg-[#3b82f6]"></span><span class="h-0.5 w-2 bg-[#f59e0b]"></span>` : ''}
               </div>
             </div>
             <div class="w-16 sm:w-20 h-6 bg-[#b88655] border-2 border-[#6e4b2a] rounded-2xs shadow-2xs flex items-center justify-between px-1.5">
@@ -1303,27 +1586,15 @@
           >
             <div class="speech-bubble -top-7 left-1/2 px-2 py-0.5 text-[10px] font-bold text-[#1b241e] whitespace-nowrap flex items-center gap-1">
               <span>${escapeHTML(agent.bubbleText)}</span>
-              ${isWorking ? `
-                <span class="inline-flex gap-0.5 ml-0.5">
-                  <span class="typing-dot w-1 h-1 rounded-full bg-[#2f5241]"></span>
-                  <span class="typing-dot w-1 h-1 rounded-full bg-[#2f5241]"></span>
-                  <span class="typing-dot w-1 h-1 rounded-full bg-[#2f5241]"></span>
-                </span>
-              ` : ''}
+              ${isWorking ? `<span class="inline-flex gap-0.5 ml-0.5"><span class="typing-dot w-1 h-1 rounded-full bg-[#2f5241]"></span><span class="typing-dot w-1 h-1 rounded-full bg-[#2f5241]"></span><span class="typing-dot w-1 h-1 rounded-full bg-[#2f5241]"></span></span>` : ''}
             </div>
-
             <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-md bg-[#fffdf7]/90 border-2 ${isSelected ? 'border-[#2f5241] ring-2 ring-[#2f5241]/30' : 'border-[#4a4338]'} flex items-center justify-center shadow-2xs mx-auto">
               ${createPixelAvatarSVG(agent, 36)}
               <span class="absolute -bottom-1 -right-1 w-3 h-3 rounded-full border-2 border-white ${isWorking ? 'bg-emerald-500' : 'bg-amber-400'}"></span>
             </div>
-
             <div class="mt-0.5 text-center">
-              <span class="inline-block px-1.5 py-0.5 rounded bg-[#1b241e]/90 text-white text-[10px] font-semibold leading-tight">
-                ${escapeHTML(agent.name)}
-              </span>
-              <span class="block mt-0.5 px-1.5 py-0.5 rounded bg-white/95 border border-[#b8ae99] text-[#1b241e] text-[9px] font-medium leading-tight max-w-[136px] truncate mx-auto shadow-2xs">
-                ${escapeHTML(agent.role)}
-              </span>
+              <span class="inline-block px-1.5 py-0.5 rounded bg-[#1b241e]/90 text-white text-[10px] font-semibold leading-tight">${escapeHTML(agent.name)}</span>
+              <span class="block mt-0.5 px-1.5 py-0.5 rounded bg-white/95 border border-[#b8ae99] text-[#1b241e] text-[9px] font-medium leading-tight max-w-[136px] truncate mx-auto shadow-2xs">${escapeHTML(agent.role)}</span>
             </div>
           </div>
         `;
@@ -1331,40 +1602,34 @@
     }
 
     function stepAgentMovement() {
-      try {
-        state.agents.forEach(agent => {
-          if (agent.status === 'Working') {
-            const dx = agent.targetPos.xPct - agent.pos.xPct;
-            const dy = agent.targetPos.yPct - agent.pos.yPct;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 0.4) {
-              agent.targetPos = {
-                xPct: Math.min(86, Math.max(14, agent.deskPos.xPct + (Math.random() * 10 - 5))),
-                yPct: Math.min(88, Math.max(18, agent.deskPos.yPct + 7 + (Math.random() * 8 - 4)))
-              };
-            } else {
-              agent.pos.xPct += (dx / dist) * 0.25;
-              agent.pos.yPct += (dy / dist) * 0.25;
-            }
+      state.agents.forEach(agent => {
+        if (agent.status === 'Working') {
+          const dx = agent.targetPos.xPct - agent.pos.xPct;
+          const dy = agent.targetPos.yPct - agent.pos.yPct;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 0.4) {
+            agent.targetPos = {
+              xPct: Math.min(86, Math.max(14, agent.deskPos.xPct + (Math.random() * 10 - 5))),
+              yPct: Math.min(88, Math.max(18, agent.deskPos.yPct + 7 + (Math.random() * 8 - 4)))
+            };
           } else {
-            const homeX = agent.deskPos.xPct;
-            const homeY = agent.deskPos.yPct + 7;
-            agent.pos.xPct += (homeX - agent.pos.xPct) * 0.08;
-            agent.pos.yPct += (homeY - agent.pos.yPct) * 0.08;
+            agent.pos.xPct += (dx / dist) * 0.25;
+            agent.pos.yPct += (dy / dist) * 0.25;
           }
-        });
+        } else {
+          agent.pos.xPct += (agent.deskPos.xPct - agent.pos.xPct) * 0.08;
+          agent.pos.yPct += (agent.deskPos.yPct + 7 - agent.pos.yPct) * 0.08;
+        }
+      });
 
-        document.querySelectorAll('.agent-sprite').forEach(el => {
-          const id = el.getAttribute('data-agent-id');
-          const ag = state.agents.find(a => a.id === id);
-          if (ag) {
-            el.style.left = `${ag.pos.xPct}%`;
-            el.style.top = `${ag.pos.yPct}%`;
-          }
-        });
-      } catch (err) {
-        console.error('Movement tick error:', err);
-      }
+      document.querySelectorAll('.agent-sprite').forEach(el => {
+        const id = el.getAttribute('data-agent-id');
+        const ag = state.agents.find(a => a.id === id);
+        if (ag) {
+          el.style.left = `${ag.pos.xPct}%`;
+          el.style.top = `${ag.pos.yPct}%`;
+        }
+      });
     }
 
     setInterval(stepAgentMovement, 80);
@@ -1398,7 +1663,6 @@
     function renderWorkerSummary() {
       const w = getWorker(state.selectedAgentId);
       const isWorking = w.status === 'Working';
-
       document.getElementById('summaryAvatar').innerHTML = createPixelAvatarSVG(w, 34);
       document.getElementById('summaryName').textContent = w.name;
       document.getElementById('summaryRole').textContent = w.role;
@@ -1409,10 +1673,7 @@
       badge.className = isWorking
         ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0'
         : 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 shrink-0';
-      badge.innerHTML = `
-        <span class="w-1.5 h-1.5 rounded-full ${isWorking ? 'bg-emerald-500' : 'bg-amber-400'}"></span>
-        ${w.status}
-      `;
+      badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${isWorking ? 'bg-emerald-500' : 'bg-amber-400'}"></span>${w.status}`;
 
       document.getElementById('summaryAssignBtn').onclick = () => openAssignModal(w.id);
       const toggleBtn = document.getElementById('summaryToggleBtn');
@@ -1433,9 +1694,7 @@
             class="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg text-left transition cursor-pointer ${isSelected ? 'bg-[#efede5]' : 'hover:bg-[#f4f2ea]'}"
           >
             <div class="flex items-center gap-2 min-w-0">
-              <div class="w-7 h-7 rounded-md bg-white border border-[#e2dfd3] flex items-center justify-center shrink-0">
-                ${createPixelAvatarSVG(w, 24)}
-              </div>
+              <div class="w-7 h-7 rounded-md bg-white border border-[#e2dfd3] flex items-center justify-center shrink-0">${createPixelAvatarSVG(w, 24)}</div>
               <div class="min-w-0">
                 <div class="text-xs font-semibold text-[#1b241e] truncate">${escapeHTML(w.name)}</div>
                 <div class="text-[11px] text-[#6d7670] truncate">${escapeHTML(w.role)}</div>
@@ -1459,17 +1718,13 @@
           >
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
-                <div class="w-8 h-8 rounded-lg bg-white border border-[#e0ddd2] flex items-center justify-center shrink-0">
-                  ${createPixelAvatarSVG(w, 26)}
-                </div>
+                <div class="w-8 h-8 rounded-lg bg-white border border-[#e0ddd2] flex items-center justify-center shrink-0">${createPixelAvatarSVG(w, 26)}</div>
                 <div class="min-w-0">
                   <div class="text-xs font-bold text-[#1b241e] truncate">${escapeHTML(w.name)}</div>
                   <div class="text-[11px] text-[#606a63] truncate">${escapeHTML(w.role)}</div>
                 </div>
               </div>
-              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full shrink-0 ${isWorking ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-                ${w.status}
-              </span>
+              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full shrink-0 ${isWorking ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${w.status}</span>
             </div>
             <p class="text-[11px] text-[#4c564f] leading-relaxed">${escapeHTML(w.currentTask)}</p>
           </div>
@@ -1486,13 +1741,9 @@
           <div class="p-2.5 rounded-lg border border-[#ece9de] bg-[#faf9f4] flex items-start justify-between gap-2">
             <div class="min-w-0">
               <div class="text-xs font-semibold text-[#1b241e] truncate">${escapeHTML(job.title)}</div>
-              <div class="text-[11px] text-[#646e67] mt-0.5">
-                <span class="font-semibold text-[#2f5241]">${escapeHTML(assignee.name)}</span> • ${escapeHTML(job.time)}
-              </div>
+              <div class="text-[11px] text-[#646e67] mt-0.5"><span class="font-semibold text-[#2f5241]">${escapeHTML(assignee.name)}</span> • ${escapeHTML(job.time)}</div>
             </div>
-            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#eef1ee] text-[#3f4942] shrink-0">
-              ${escapeHTML(job.priority)}
-            </span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#eef1ee] text-[#3f4942] shrink-0">${escapeHTML(job.priority)}</span>
           </div>
         `;
       }).join('');
@@ -1502,7 +1753,6 @@
       const list = document.getElementById('inboxThreadsList');
       if (!list) return;
       document.getElementById('inboxBadge').textContent = state.inboxItems.length;
-
       list.innerHTML = state.inboxItems.map(item => `
         <div class="p-3.5 rounded-xl border ${item.escalated ? 'border-amber-300 bg-amber-50/40' : 'border-[#e8e5da] bg-[#fcfbf8]'} space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1524,7 +1774,6 @@
     function renderAutomationsTab() {
       const grid = document.getElementById('automationsList');
       if (!grid) return;
-
       grid.innerHTML = state.automations.map(auto => `
         <div class="p-3.5 rounded-xl border border-[#e6e3d8] bg-[#fcfbf8] flex flex-col justify-between gap-3">
           <div>
@@ -1534,9 +1783,7 @@
                 type="button"
                 onclick="toggleAutomation('${auto.id}')"
                 class="text-[11px] font-semibold px-2 py-0.5 rounded-full cursor-pointer ${auto.enabled ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-700'}"
-              >
-                ${auto.enabled ? 'Active' : 'Paused'}
-              </button>
+              >${auto.enabled ? 'Active' : 'Paused'}</button>
             </div>
             <p class="text-xs font-medium text-[#2f5241] mt-1">${escapeHTML(auto.schedule)}</p>
             <p class="text-xs text-[#5d6760] mt-1.5 leading-relaxed">${escapeHTML(auto.flow)}</p>
@@ -1552,11 +1799,7 @@
             <td class="py-2.5 px-3 text-[#2d3730]">${escapeHTML(row.post)}</td>
             <td class="py-2.5 px-3 font-semibold text-[#2f5241]">${escapeHTML(row.reach)}</td>
             <td class="py-2.5 px-3 font-medium text-[#1b241e]">${escapeHTML(row.engagement)}</td>
-            <td class="py-2.5 px-3">
-              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-medium">
-                ${escapeHTML(row.status)}
-              </span>
-            </td>
+            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-medium">${escapeHTML(row.status)}</span></td>
           </tr>
         `).join('');
       }
@@ -1580,7 +1823,6 @@
       const list = document.getElementById('staplerPacketsList');
       if (!list) return;
       document.getElementById('staplerBadge').textContent = state.staplerPackets.length;
-
       list.innerHTML = state.staplerPackets.map(pkt => `
         <div class="p-4 rounded-xl border border-[#e6e3d8] bg-[#fcfbf8] flex flex-col justify-between gap-3">
           <div>
@@ -1591,9 +1833,7 @@
             <h3 class="text-sm font-bold text-[#1b241e] mt-1">${escapeHTML(pkt.title)}</h3>
             <pre class="mt-2 p-2.5 rounded-lg bg-white border border-[#eae7dc] text-[11px] text-[#353f38] whitespace-pre-wrap font-sans leading-relaxed">${escapeHTML(pkt.caption)}</pre>
           </div>
-          <div class="text-[11px] text-[#757e78] pt-2 border-t border-[#efede5]">
-            ${escapeHTML(pkt.meta)}
-          </div>
+          <div class="text-[11px] text-[#757e78] pt-2 border-t border-[#efede5]">${escapeHTML(pkt.meta)}</div>
         </div>
       `).join('');
     }
@@ -1625,11 +1865,12 @@
       renderAutomationsTab();
       renderMemoryTab();
       renderStaplerTab();
+      renderJerryMedia();
     }
 
     function switchTab(tabName) {
       state.activeTab = tabName;
-      ['home', 'inbox', 'automations', 'memory', 'stapler', 'facebook'].forEach(t => {
+      ['home', 'media', 'inbox', 'automations', 'memory', 'stapler', 'facebook'].forEach(t => {
         const el = document.getElementById(`tab-${t}`);
         if (el) el.classList.toggle('hidden', t !== tabName);
       });
@@ -1641,6 +1882,7 @@
           : 'nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-[#555f58] hover:bg-[#f2f0e8] hover:text-[#1b241e] transition cursor-pointer';
       });
 
+      if (tabName === 'media') renderJerryMedia();
       if (window.innerWidth < 1024) toggleMobileSidebar(false);
     }
 
@@ -1671,46 +1913,33 @@
 
     document.getElementById('assignJobForm').addEventListener('submit', e => {
       e.preventDefault();
-      try {
-        const title = document.getElementById('jobTitleInput').value.trim();
-        const brief = document.getElementById('jobBriefInput').value.trim();
-        const assignedTo = document.getElementById('jobAssignToSelect').value;
-        const priority = document.getElementById('jobPrioritySelect').value;
-        if (!title || !brief) return;
+      const title = document.getElementById('jobTitleInput').value.trim();
+      const brief = document.getElementById('jobBriefInput').value.trim();
+      const assignedTo = document.getElementById('jobAssignToSelect').value;
+      const priority = document.getElementById('jobPrioritySelect').value;
+      if (!title || !brief) return;
 
-        const worker = getWorker(assignedTo);
-        const timeNow = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const worker = getWorker(assignedTo);
+      const timeNow = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-        state.jobs.unshift({
-          id: `job-${Date.now()}`,
-          title,
-          brief,
-          assignedTo,
-          priority,
-          time: timeNow
-        });
+      state.jobs.unshift({ id: `job-${Date.now()}`, title, brief, assignedTo, priority, time: timeNow });
+      worker.status = 'Working';
+      worker.bubbleText = 'On it';
+      worker.currentTask = title;
+      state.selectedAgentId = worker.id;
 
-        worker.status = 'Working';
-        worker.bubbleText = 'On it';
-        worker.currentTask = title;
-        state.selectedAgentId = worker.id;
+      state.staplerPackets.unshift({
+        id: `pkt-${Date.now()}`,
+        title,
+        owner: worker.name,
+        stage: `Queued (${priority})`,
+        caption: brief,
+        meta: `Assigned at ${timeNow} • ${worker.role}`
+      });
 
-        state.staplerPackets.unshift({
-          id: `pkt-${Date.now()}`,
-          title,
-          owner: worker.name,
-          stage: `Queued (${priority})`,
-          caption: brief,
-          meta: `Assigned at ${timeNow} • ${worker.role}`
-        });
-
-        closeAssignModal();
-        renderAll();
-        showToast(`Assigned "${title}" to ${worker.name}.`);
-      } catch (err) {
-        console.error('Job assignment error:', err);
-        showToast('Unable to add job.');
-      }
+      closeAssignModal();
+      renderAll();
+      showToast(`Assigned "${title}" to ${worker.name}.`);
     });
 
     function submitSimulatedMessage() {
@@ -1886,71 +2115,63 @@
 
     document.getElementById('fbTestPublishForm').addEventListener('submit', async e => {
       e.preventDefault();
-      try {
-        const message = document.getElementById('fbPostMessage').value.trim();
-        const imageUrl = document.getElementById('fbImageUrl').value.trim();
-        const timing = document.getElementById('fbScheduleDelay').value;
-        if (!message) return;
+      const message = document.getElementById('fbPostMessage').value.trim();
+      const imageUrl = document.getElementById('fbImageUrl').value.trim();
+      const timing = document.getElementById('fbScheduleDelay').value;
+      if (!message) return;
 
-        let scheduledPublishTime = null;
-        const nowSec = Math.floor(Date.now() / 1000);
-        if (timing === '15m') scheduledPublishTime = nowSec + 15 * 60;
-        if (timing === '1h') scheduledPublishTime = nowSec + 60 * 60;
-        if (timing === 'tomorrow') scheduledPublishTime = nowSec + 24 * 60 * 60;
+      let scheduledPublishTime = null;
+      const nowSec = Math.floor(Date.now() / 1000);
+      if (timing === '15m') scheduledPublishTime = nowSec + 15 * 60;
+      if (timing === '1h') scheduledPublishTime = nowSec + 60 * 60;
+      if (timing === 'tomorrow') scheduledPublishTime = nowSec + 24 * 60 * 60;
 
-        const cindy = getWorker('cindy');
-        const emily = getWorker('emily');
-        emily.status = 'Working';
-        emily.bubbleText = 'Approved';
-        cindy.status = 'Working';
-        cindy.bubbleText = scheduledPublishTime ? 'Scheduled' : 'Posting';
-        cindy.currentTask = scheduledPublishTime ? 'Scheduled post for The Worship Room' : 'Publishing live post to The Worship Room';
-        state.selectedAgentId = 'cindy';
+      const cindy = getWorker('cindy');
+      const emily = getWorker('emily');
+      emily.status = 'Working';
+      emily.bubbleText = 'Approved';
+      cindy.status = 'Working';
+      cindy.bubbleText = scheduledPublishTime ? 'Scheduled' : 'Posting';
+      cindy.currentTask = scheduledPublishTime ? 'Scheduled post for The Worship Room' : 'Publishing live post to The Worship Room';
+      state.selectedAgentId = 'cindy';
 
-        if (state.apiMode === 'live') {
-          const endpoint = getApiUrl('/api/fb/publish');
-          appendFbConsole(`[Live Publish] POST ${endpoint} ...`);
-          try {
-            const res = await fetch(endpoint, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                message,
-                imageUrl: imageUrl || undefined,
-                scheduledPublishTime: scheduledPublishTime || undefined
-              })
+      if (state.apiMode === 'live') {
+        const endpoint = getApiUrl('/api/fb/publish');
+        appendFbConsole(`[Live Publish] POST ${endpoint} ...`);
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message,
+              imageUrl: imageUrl || undefined,
+              scheduledPublishTime: scheduledPublishTime || undefined
+            })
+          });
+          const data = await res.json();
+          appendFbConsole(`[Live Publish Result] ${JSON.stringify(data)}`);
+          if (res.ok && data.ok) {
+            state.dailyLogs.unshift({
+              date: `Today • ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`,
+              post: message.split('\n')[0].slice(0, 50),
+              reach: `Post ID: ${data.postId}`,
+              engagement: 'Live',
+              status: scheduledPublishTime ? `Scheduled (${timing})` : 'Published Live'
             });
-            const data = await res.json();
-            appendFbConsole(`[Live Publish Result] ${JSON.stringify(data)}`);
-            if (res.ok && data.ok) {
-              state.dailyLogs.unshift({
-                date: `Today • ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`,
-                post: message.split('\n')[0].slice(0, 50),
-                reach: `Post ID: ${data.postId}`,
-                engagement: 'Live',
-                status: scheduledPublishTime ? `Scheduled (${timing})` : 'Published Live'
-              });
-              showToast('Published to The Worship Room!');
-            } else {
-              showToast('Facebook API returned an error — check console.');
-            }
-          } catch (err) {
-            appendFbConsole(`[Live Publish Error] ${err.message}`);
-            showToast('Could not reach /api/fb/publish.');
+            showToast('Published to The Worship Room!');
+          } else {
+            showToast('Facebook API returned an error — check console.');
           }
-        } else {
-          const fakeId = `demo_${Date.now()}`;
-          appendFbConsole(
-            `[Demo Publish] ${scheduledPublishTime ? `Scheduled (${timing})` : 'Published immediately'} via Cindy | id=${fakeId}`
-          );
-          showToast('Published test post in Demo Mode.');
+        } catch (err) {
+          appendFbConsole(`[Live Publish Error] ${err.message}`);
+          showToast('Could not reach /api/fb/publish.');
         }
-
-        renderAll();
-      } catch (err) {
-        console.error('Publish form error:', err);
-        showToast('Could not submit post.');
+      } else {
+        appendFbConsole(`[Demo Publish] ${scheduledPublishTime ? `Scheduled (${timing})` : 'Published immediately'} via Cindy | id=demo_${Date.now()}`);
+        showToast('Published test post in Demo Mode.');
       }
+
+      renderAll();
     });
 
     function appendFbConsole(line) {
